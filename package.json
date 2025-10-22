@@ -1,0 +1,11 @@
+{
+  "name": "node-js-2022",
+  "version": "1.0.0",
+  "description": "Primeiro projeto 2022 codedrops",
+  "main": "index.js",
+  "scripts": {
+    
+  },
+  "author": "Vuvu Félix Miguel João",
+  "license": "MIT"
+}
