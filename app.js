@@ -1,11 +1,21 @@
 const express = require("express");
 const { randomUUID } = require("crypto")
+// Usando o file sistem
+const fs = require("fs")
 
 const app = express();
 
 app.use(express.json());
 
-const products = [];
+let products = [];
+
+fs.readFile("products.json", "utf-8", (err, data) => {
+    if(err) {
+        console.log(err);
+    } else {
+        products = JSON.parse(data);
+    }
+});
 
 /**
  *  POST: para inserir dados
@@ -31,6 +41,9 @@ app.post("/product", (req, res) => {
     };
 
     products.push(product);
+
+    productFile();
+
     return res.json(product);
 });
 
@@ -39,6 +52,7 @@ app.get("/products", (req , res) => {
 })
 
 app.get("/products/:id", (req, res) => {
+
     const { id } = req.params;
 
     const product = products.find((produt) => produt.id === id);
@@ -58,6 +72,8 @@ app.put("/products/:id", (req, res) => {
         price
     };
 
+    productFile();
+
     return res.json({
         message: "Produto alterado com sucesso"
     });
@@ -70,9 +86,22 @@ app.delete("/products/:id", (req, res) => {
 
     products.splice(index, 1);
 
+    productFile();
+
     return res.json({
         message: "Produto removido com sucesso"
     });
 })
+
+function productFile() {
+    // Para adicionar os dados no arquivo products.json
+    fs.writeFile("products.json", JSON.stringify(products), (err) => {
+        if(err) {
+            console.log(err);
+        } else {
+            console.log("produto inserido");
+        }
+    });
+}
 
 app.listen(8080, () => console.log("Servidor rodando na porta 8080"));

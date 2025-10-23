@@ -2,8 +2,8 @@ POST http://localhost:8080/product
 content-type: application/json
 
 {
-    "name": "Calça da zara",
-    "price": 50000
+    "name": "Lápis de cor infantil",
+    "price": 1000
 }
 
 ###
@@ -12,18 +12,18 @@ GET http://localhost:8080/products
 
 ###
 
-GET http://localhost:8080/products/53ce0725-adda-483f-aaf8-dbd1b735d01f
+GET http://localhost:8080/products/bf860655-421a-4a75-ae51-bf9faf03d39c
 
 ###
 
-PUT http://localhost:8080/products/53ce0725-adda-483f-aaf8-dbd1b735d01f
+PUT http://localhost:8080/products/bf860655-421a-4a75-ae51-bf9faf03d39c
 content-type: application/json
 
 {
-    "name": "Teniz da nike alterado",
-    "price": 50000
+    "name": "Cadeira gamer alterado",
+    "price": 5000
 }
 
 ###
 
-DELETE http://localhost:8080/products/53ce0725-adda-483f-aaf8-dbd1b735d01f
+DELETE http://localhost:8080/products/0218e55b-9ab0-47ff-a18a-fb3339e2ba25
