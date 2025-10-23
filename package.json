@@ -4,8 +4,12 @@
   "description": "Primeiro projeto 2022 codedrops",
   "main": "index.js",
   "scripts": {
-    
+    "dev": "nodemon app.js"
   },
   "author": "Vuvu Félix Miguel João",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
 }
